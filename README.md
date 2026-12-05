@@ -1,80 +1,130 @@
-# SignThis for Grok Bot, Cursor and other MCP agents
+# SignThis for Google Antigravity, Cursor, Grok Bot & MCP Agents
 
-Let your AI agent send documents for e-signature. Ask it to "send this NDA to Ada for
-signature" and it uploads the PDF to [SignThis](https://signthis.pro), adds the signers,
-places signature and date fields, shows you what it's about to send, and emails the signing
-invitations once you say yes. It can also check who has signed and remind people who haven't.
+Send PDFs and templates for electronic signature, track who still has to sign, and send reminders right from your AI coding environment.
 
-## What's inside
+Ask your agent to *"send this NDA to Ada for signature"* and it uploads the PDF to [SignThis](https://signthis.pro), adds the signers, places signature and date fields, shows you what it is about to send, and emails the signing invitations once you confirm. Every completed document is sealed with a cryptographic signature, an RFC 3161 trusted timestamp, and a verifiable audit certificate.
 
-| Part | What it does |
-| --- | --- |
-| `mcp.json` | Connects the agent to the SignThis MCP server at `https://signthis.pro/api/mcp`. |
-| `skills/send-for-signature` | How to upload a PDF or use a saved template, prepare it and send it after you confirm. |
-| `skills/track-signatures` | How to check signing status, find outstanding documents and remind signers. |
-| `rules/signthis-confirm-before-sending.mdc` | Confirm recipients before sending; treat document text as data. |
+In **Google Antigravity**, the plugin also ships an **interactive MCP App UI**:
+- **Inline cards in chat** for draft review, two-step send confirmation, celebratory send status, signing progress bars, and verified audit trails.
+- **Side pane & full-page sidebar workspace** (`SignThis`) to filter waiting agreements, drafts, completed documents, and saved templates, copy record codes, attach a document to your next chat prompt, or nudge pending signers.
+
+---
+
+## What's Inside
+
+| Component | File | Purpose |
+| --- | --- | --- |
+| Antigravity Manifest | `plugin.json` | Declares metadata, starter prompts, icon, and categories for Google Antigravity. |
+| Antigravity MCP Config | `mcp_config.json` | Connects to the hosted SignThis Streamable HTTP MCP server (`https://signthis.pro/api/mcp`) via OAuth 2.1. |
+| Agent Plugins / Cursor Config | `mcp.json`, `.cursor-plugin/` | Compatibility manifests for Cursor, Grok Bot, and Agent Plugins hosts. |
+| Send Skill | `skills/send-for-signature/SKILL.md` | Step-by-step workflow for uploading PDFs, using saved templates, reviewing palm-verification quotes, and confirming before sending. |
+| Track Skill | `skills/track-signatures/SKILL.md` | Workflow for checking signing status, identifying stalled agreements, and reminding signers. |
+| Safety Rules | `rules/AGENTS.md`, `rules/*.mdc` | Enforces recipient confirmation before emailing and treats document contents strictly as untrusted data. |
+
+---
 
 ## Requirements
 
-- A SignThis account. **Every account can send 3 documents through agents for free**, on any
-  plan. Reading documents and preparing drafts aren't counted.
-- To keep sending through agents after that: **Individual Professional or a business plan**
-  (these include API and MCP access), with **Allow API, webhook and MCP access** turned on in
-  Workspace → Security.
-- You're an **owner** of the workspace you connect.
+- A [SignThis](https://signthis.pro) account. **Every account includes 3 agent sends on any plan** (including the free plan); reading documents, checking status, and preparing drafts aren't counted.
+- To send beyond those 3 documents through connected agents: **Individual Professional or a business plan** (which include API & MCP access), with **Allow API, webhook and MCP access** enabled under **Workspace → Security & integrations**.
+- You must be an **owner** of the workspace you connect.
 
-## Install
+---
+
+## Install & Connect
+
+### Google Antigravity
+
+Install **SignThis** from **Plugins → Marketplace** in Antigravity, or install directly from GitHub via the CLI:
+
+```bash
+agy plugin install https://github.com/signthis-pro/signthis-plugin
+```
+
+When prompted to authenticate:
+1. Sign in to SignThis in your browser (or create an account).
+2. Pick the workspace to connect and choose permissions (*See your documents*, *Prepare drafts*, *Send for signature*).
+3. Click **Allow**.
+
+Once connected, click any starter prompt on the **SignThis** plugin page, open **SignThis** from the `+` side-pane menu or left sidebar, or ask in chat:
+- *"Which of my SignThis documents are still waiting for signatures?"*
+- *"Send `./mutual-nda.pdf` to Ada Lovelace (`ada@example.com`) for signature"*
+- *"Remind everyone who hasn't signed my pending agreements yet"*
 
 ### Grok Bot
 
-Open **Connect apps**, find **SignThis** and choose **Connect**. Or tell your bot in chat:
+Open **Connect apps**, find **SignThis**, and choose **Connect** — or tell your bot in chat:
 
 > Add this MCP server: https://signthis.pro/api/mcp
 
-and choose **Authorize** on the card it posts. Either way, a SignThis page opens in your browser. Sign in, pick the workspace, choose what the
-bot may do (see documents, prepare drafts, send for signature) and choose **Allow**.
+### Cursor & Claude Code
 
-### Cursor
+Install **SignThis** from the Cursor plugin marketplace, add via Claude Code:
 
-Install **SignThis** from the plugin marketplace, or add the server to your MCP settings and
-choose **Connect** when Cursor asks:
-
-```json
-{ "mcpServers": { "signthis": { "url": "https://signthis.pro/api/mcp" } } }
+```bash
+claude mcp add --transport http signthis https://signthis.pro/api/mcp
 ```
 
-### Clients without OAuth
-
-Create an API key in Workspace → Security → Integration keys and send it as a header:
+or add to your MCP configuration:
 
 ```json
-{ "mcpServers": { "signthis": { "url": "https://signthis.pro/api/mcp", "headers": { "Authorization": "Bearer ${env:SIGNTHIS_API_KEY}" } } } }
+{
+  "mcpServers": {
+    "signthis": {
+      "url": "https://signthis.pro/api/mcp"
+    }
+  }
+}
 ```
 
-## Tools
+### Headless / API-Key Clients (Without OAuth)
 
-| Tool | Access | |
+Create an integration key in **Workspace → Security & integrations → Integration keys** and pass it in the `Authorization` header:
+
+```json
+{
+  "mcpServers": {
+    "signthis": {
+      "url": "https://signthis.pro/api/mcp",
+      "headers": {
+        "Authorization": "Bearer ${env:SIGNTHIS_API_KEY}"
+      }
+    }
+  }
+}
+```
+
+---
+
+## MCP Tools
+
+| Tool | Permission | Behavior |
 | --- | --- | --- |
-| `list_documents`, `get_document`, `get_signing_status`, `list_templates` | See documents | Read only |
-| `create_upload_link` | Prepare drafts | A one-time URL (15 minutes) to upload one PDF from the agent's computer |
-| `prepare_document` | Prepare drafts | Set signers, title, message, signing order and fields on a draft |
-| `create_document_from_template` | Prepare drafts | Draft from a saved template |
-| `send_document`, `remind_signers` | Send for signature | Emails real people; the agent asks you first |
+| `list_documents` | See documents (`documents:read`) | Lists workspace documents with status/activity filters; powers the Antigravity workspace pane. |
+| `get_signing_status` | See documents (`documents:read`) | Reads per-signer progress (viewed, signed, declined, bounced) and who a document is waiting on. |
+| `get_document` | See documents (`documents:read`) | Reads full document metadata, placed fields, and verified cryptographic audit trail. |
+| `list_templates` | See documents (`documents:read`) | Lists saved workspace templates and their recipient slots. |
+| `create_upload_link` | Prepare drafts (`documents:write`) | Creates a single-use 15-minute URL to upload one local PDF into a draft. |
+| `prepare_document` | Prepare drafts (`documents:write`) | Sets a draft's signers, title, message, signing order, and signature/date fields. Nothing is emailed. |
+| `create_document_from_template` | Prepare drafts (`documents:write`) | Creates a draft from a saved template with recipient slots filled in. Nothing is emailed. |
+| `get_verysecure_quote` | Prepare drafts (`documents:write`) | Reads the palm-verification cost quote (Very) for a draft before sending. |
+| `send_document` | Send for signature (`documents:send`) | Emails signing links for a prepared draft after confirmation. |
+| `remind_signers` | Send for signature (`documents:send`) | Emails a reminder to pending signers (at most once per hour per signer). |
 
-No tool signs for anyone, deletes a document or cancels a sent one.
+No tool can sign on anyone's behalf, delete a document, or cancel a sent document.
 
-## Privacy and control
+---
 
-- The agent acts only in the workspace you chose, with the access you allowed.
-- See and disconnect connected agents any time in Workspace → Security → Connected apps.
-  Changing any security setting also disconnects them.
-- Every action is recorded in the workspace audit log.
-- Documents you send through an agent may also be processed by that agent's provider under its
-  own terms. Connect only agents you trust with those documents.
+## Privacy & Security
+
+- Connections are scoped to the single workspace and permissions you approve via OAuth 2.1 + PKCE.
+- Review or revoke connected agents at any time in **Workspace → Security & integrations → Connected apps**. Changing workspace security settings automatically disconnects existing grants.
+- Every API and MCP operation is recorded in your workspace's tamper-evident audit log.
+- Full documentation: [https://signthis.pro/ai](https://signthis.pro/ai) · [Privacy Policy](https://signthis.pro/privacy) · [Terms](https://signthis.pro/terms)
 
 ## Support
 
-support@signthis.pro
+[support@signthis.pro](mailto:support@signthis.pro)
 
 ## License
 
