@@ -2,11 +2,17 @@
 
 Send PDFs and templates for electronic signature, track who still has to sign, and send reminders right from your AI coding environment.
 
-Ask your agent to *"send this NDA to Ada for signature"* and it uploads the PDF to [SignThis](https://signthis.pro), adds the signers, places signature and date fields, shows you what it is about to send, and emails the signing invitations once you confirm. Every completed document is sealed with a cryptographic signature, an RFC 3161 trusted timestamp, and a verifiable audit certificate.
+Ask your agent to *"send this NDA to Ada for signature"* and it uploads the PDF to [SignThis](https://signthis.pro), adds the signers, places signature and date fields, shows you what it is about to send, and emails the signing invitations once you confirm. Every completed document is sealed with a cryptographic PAdES signature, an RFC 3161 trusted timestamp, a hybrid post-quantum NIST FIPS 204 ML-DSA-87 counter-seal, and a verifiable audit certificate.
+
+**Official SignThis Apps & Links:**
+- **Web App:** [signthis.pro](https://signthis.pro) · [Collect Signatures Online](https://signthis.pro/e-signature/collect-signatures-online) · [Contract Templates](https://signthis.pro/templates)
+- **iPhone & iPad App:** [SignThis: E-Sign Documents on the App Store](https://apps.apple.com/app/id6835022873)
+- **Google Drive & Gmail:** [SignThis on Google Workspace Marketplace](https://workspace.google.com/marketplace/app/signthis/371617366969)
+- **Verification & Biometric Security:** [Verify a Sealed PDF](https://signthis.pro/verify) · [Palm-Verified Signing (VerySecure)](https://signthis.pro/verysecure) · [AI Connector Docs](https://signthis.pro/ai)
 
 In **Google Antigravity**, the plugin also ships an **interactive MCP App UI**:
-- **Inline cards in chat** for draft review, two-step send confirmation, celebratory send status, signing progress bars, and verified audit trails.
-- **Side pane & full-page sidebar workspace** (`SignThis`) to filter waiting agreements, drafts, completed documents, and saved templates, copy record codes, attach a document to your next chat prompt, or nudge pending signers.
+- **Inline cards in chat** for one-click PDF upload commands, draft review, two-step send confirmation, celebratory send status, signing progress bars, and verified cryptographic audit trails (`SHA-256` & post-quantum `SHA-512` fingerprints).
+- **Side pane & full-page sidebar workspace** (`SignThis`) to filter waiting agreements, `>24h` stale follow-ups, drafts, completed documents, and saved templates, copy record codes, attach a document to your next chat prompt, or nudge pending signers.
 
 ---
 
@@ -120,7 +126,7 @@ No tool can sign on anyone's behalf, delete a document, or cancel a sent documen
 - Connections are scoped to the single workspace and permissions you approve via OAuth 2.1 + PKCE.
 - Review or revoke connected agents at any time in **Workspace → Security & integrations → Connected apps**. Changing workspace security settings automatically disconnects existing grants.
 - Every API and MCP operation is recorded in your workspace's tamper-evident audit log.
-- Full documentation: [https://signthis.pro/ai](https://signthis.pro/ai) · [Privacy Policy](https://signthis.pro/privacy) · [Terms](https://signthis.pro/terms)
+- Full documentation & links: [SignThis Web](https://signthis.pro) · [iOS App Store](https://apps.apple.com/app/id6835022873) · [AI Connector Docs](https://signthis.pro/ai) · [Verify a Sealed PDF](https://signthis.pro/verify) · [Security](https://signthis.pro/security) · [Privacy Policy](https://signthis.pro/privacy) · [Terms](https://signthis.pro/terms)
 
 ## Support
 

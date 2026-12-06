@@ -13,7 +13,7 @@ Use `get_document` only when you need the placed fields, filled-in values, or th
 
 ## Find documents & open the workspace panel
 
-`list_documents` returns a page of documents, newest-id order, with `nextCursor` for the next page. Filter with `status` (`draft`, `sent`, `completed`, `declined`, `cancelled`, `expired`) and `changedSince` (an ISO 8601 time) to see only what changed since you last looked. In Google Antigravity, `list_documents` also opens or updates the **SignThis** side pane (and is available full-page from the left sidebar).
+`list_documents` returns a keyset-paginated page of documents (`limit` up to 100), with `nextCursor` for the next page (`null` on the last page). Sort by `updatedAt` / `completedAt` / `sentAt` when presenting recent activity to the user. Filter with `status` (`draft`, `sent`, `completed`, `declined`, `cancelled`, `expired`) and `changedSince` (an ISO 8601 time) to see only what changed since you last looked. In Google Antigravity, `list_documents` also opens or updates the **SignThis** side pane (and is available full-page from the left sidebar), sorted by newest activity first with `>24h` follow-up triage.
 
 For a daily check: call `list_documents` with `status: "sent"` and `changedSince` set to the previous check, then `get_signing_status` for each one and report:
 

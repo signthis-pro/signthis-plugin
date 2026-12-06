@@ -1,7 +1,7 @@
 {
   "name": "signthis",
   "displayName": "SignThis",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Send PDFs for e-signature from Grok Bot, Cursor or any MCP agent: upload a document, add signers, place signature fields, send, track and remind. Connects with one OAuth sign-in.",
   "author": {
     "name": "SignThis",
