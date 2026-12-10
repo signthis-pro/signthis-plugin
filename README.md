@@ -111,7 +111,7 @@ Create an integration key in **Workspace → Security & integrations → Integra
 | `get_document` | See documents (`documents:read`) | Reads full document metadata, placed fields, and verified cryptographic audit trail. |
 | `list_templates` | See documents (`documents:read`) | Lists saved workspace templates and their recipient slots. |
 | `create_upload_link` | Prepare drafts (`documents:write`) | Creates a single-use 15-minute URL to upload one local PDF into a draft. |
-| `prepare_document` | Prepare drafts (`documents:write`) | Sets a draft's signers, title, message, signing order, and signature/date fields. Nothing is emailed. |
+| `prepare_document` | Prepare drafts (`documents:write`) | Sets a draft's signers, title, message, signing order, and signature/date fields; `verySecure: true` on a signer requires palm verification by Very (active paid plan). Nothing is emailed. |
 | `create_document_from_template` | Prepare drafts (`documents:write`) | Creates a draft from a saved template with recipient slots filled in. Nothing is emailed. |
 | `get_verysecure_quote` | Prepare drafts (`documents:write`) | Reads the palm-verification cost quote (Very) for a draft before sending. |
 | `send_document` | Send for signature (`documents:send`) | Emails signing links for a prepared draft after confirmation. |
